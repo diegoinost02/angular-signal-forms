@@ -1,1 +1,17 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+* {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: "Manrope", sans-serif;
+    background-color: #f9fafc;
+    min-height: 100dvh;
+    margin: 0;
+}

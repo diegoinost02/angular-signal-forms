@@ -1,0 +1,181 @@
+<section>
+    <h2>
+        Signal Form!
+    </h2>
+    <form (submit)="onSubmit($event)" novalidate>
+        <div class="field">
+            <label for="name">Nombre <span class="required">*</span></label>
+            <input type="text" id="name" placeholder="John Doe" [field]="credentialsForm.name">
+
+            @if(credentialsForm.name().invalid() && credentialsForm.name().touched()) {
+                <ul class="error-list">
+                    @for(error of credentialsForm.name().errors(); track error.kind) {
+                        <li>
+                            {{ error.message }}
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+
+        <div class="field">
+            <label for="username">Nombre de usuario <span class="required">*</span></label>
+            <input type="text" id="username" placeholder="johndoe123" [field]="credentialsForm.username">
+
+            @if(credentialsForm.username().invalid() && credentialsForm.username().touched()) {
+                <ul class="error-list">
+                    @for(error of credentialsForm.username().errors(); track error.kind) {
+                        <li>
+                            {{ error.message }}
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+
+
+        <div class="field">
+            <label for="email">Email <span class="required">*</span></label>
+            <input type="email" id="email" placeholder="john.doe@example.com" [field]="credentialsForm.email">
+
+            @if(credentialsForm.email().invalid() && credentialsForm.email().touched()) {
+                <ul class="error-list">
+                    @for(error of credentialsForm.email().errors(); track error.kind) {
+                        <li>
+                            {{ error.message }}
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    
+        <div class="field">
+            <label for="password">Contraseña <span class="required">*</span></label>
+            <input type="password" id="password" placeholder="********" [field]="credentialsForm.password">
+
+            @if(credentialsForm.password().value()) {
+                <small class="password-strength">
+                    Nivel de seguridad:
+                    @switch(passwordStrength()) {
+                        @case ('weak') {
+                            <strong class="weak">Débil</strong>
+                        }
+                        @case ('medium') {
+                            <strong class="medium">Media</strong>
+                        }
+                        @case ('strong') {
+                            <strong class="strong">Fuerte</strong>
+                        }
+                    }
+                </small>
+            }
+
+            @if(credentialsForm.password().invalid() && credentialsForm.password().touched()) {
+                <ul class="error-list">
+                    @for(error of credentialsForm.password().errors(); track error.kind) {
+                        <li>
+                            {{ error.message }}
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    
+
+        <div class="field">
+            <label for="confirmPassword">Confirmar contraseña <span class="required">*</span></label>
+            <input type="password" id="confirmPassword" placeholder="********" [field]="credentialsForm.confirmPassword">
+
+            @if(credentialsForm.confirmPassword().invalid() && credentialsForm.confirmPassword().touched()) {
+                <ul class="error-list">
+                    @for(error of credentialsForm.confirmPassword().errors(); track error.kind) {
+                        <li>
+                            {{ error.message }}
+                        </li>
+                    }
+                </ul>
+            }
+
+        </div>
+    
+        <fieldset>
+            <legend>Dirección</legend>
+
+            <div class="field">
+                <label for="city">Ciudad</label>
+                <input type="text" id="city" placeholder="Mar del Plata" [field]="credentialsForm.address.city">
+    
+                @if(credentialsForm.address.city().invalid() && credentialsForm.address.city().touched()) {
+                    <ul class="error-list">
+                        @for(error of credentialsForm.address.city().errors(); track error.kind) {
+                            <li>
+                                {{ error.message }}
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+            
+            <div class="field">
+                <label for="street">Calle</label>
+                <input type="text" id="street" placeholder="123 Main St" [field]="credentialsForm.address.street">
+    
+                @if(credentialsForm.address.street().invalid() && credentialsForm.address.street().touched()) {
+                    <ul class="error-list">
+                        @for(error of credentialsForm.address.street().errors(); track error.kind) {
+                            <li>
+                                {{ error.message }}
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        
+            <div class="field">
+                <label for="zip">Código Postal</label>
+                <input type="text" id="zip" placeholder="7600" [field]="credentialsForm.address.zip">
+                @if(credentialsForm.address.zip().invalid() && credentialsForm.address.zip().touched()) {
+                    <ul class="error-list">
+                        @for(error of credentialsForm.address.zip().errors(); track error.kind) {
+                            <li>
+                                {{ error.message }}
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </fieldset>
+
+        <div class="checkbox-field">
+            <label for="isBusiness" class="checkbox-label">
+                ¿Es empresa?
+            </label>
+            <input type="checkbox" id="isBusiness" [field]="credentialsForm.isBusiness">
+        </div>
+
+        <div class="field">
+            <label for="companyName">
+                Nombre de la empresa
+                @if(credentialsForm.isBusiness().value()) {
+                    <span class="required">*</span>
+                }
+            </label>
+            <input type="text" id="companyName" placeholder="Acme Corp" [field]="credentialsForm.companyName">
+
+            @if(credentialsForm.companyName().invalid() && credentialsForm.companyName().touched()) {
+                <ul class="error-list">
+                    @for(error of credentialsForm.companyName().errors(); track error.kind) {
+                        <li>
+                            {{ error.message }}
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    
+        <button type="submit" [disabled]="credentialsForm().invalid()">
+            Enviar
+        </button>
+
+    </form>
+</section>
